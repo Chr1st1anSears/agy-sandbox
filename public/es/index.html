@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>¡Hola, Mundo! | Experiencia Premium</title>
+    <meta name="description" content="Una aplicación sencilla pero hermosa de Hola Mundo con estética premium.">
+    <link rel="stylesheet" href="../style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;500;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div class="background-blobs">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+    </div>
+
+    <main class="container">
+        <div class="glass-card">
+            <h1 id="main-title" class="title">¡Hola, Mundo!</h1>
+            <p class="subtitle">Bienvenido a su nueva experiencia web premium.</p>
+            <div class="decorative-line"></div>
+            <div style="display: flex; gap: 1.5rem; justify-content: center; margin-top: 2rem;">
+                <a href="../index.html"
+                    style="color: var(--text-dim); text-decoration: none; font-size: 0.9rem; transition: color 0.3s;"
+                    onmouseover="this.style.color='var(--accent-1)'" onmouseout="this.style.color='var(--text-dim)'">←
+                    English</a>
+                <a href="../ja/index.html"
+                    style="color: var(--text-dim); text-decoration: none; font-size: 0.9rem; transition: color 0.3s;"
+                    onmouseover="this.style.color='var(--accent-1)'" onmouseout="this.style.color='var(--text-dim)'">日本語
+                    →</a>
+            </div>
+        </div>
+    </main>
+</body>
+
+</html>
