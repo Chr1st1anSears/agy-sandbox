@@ -4,38 +4,89 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Hello World | Premium Experience</title>
-    <meta name="description" content="A simple yet beautiful Hello World application with premium aesthetics.">
+    <title>Voyager - Retro-Future Space Exploration</title>
     <link rel="stylesheet" href="style.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;500;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
 </head>
 
 <body>
-    <div class="background-blobs">
-        <div class="blob blob-1"></div>
-        <div class="blob blob-2"></div>
-        <div class="blob blob-3"></div>
-    </div>
+    <div id="game-container">
+        <canvas id="game-canvas"></canvas>
 
-    <main class="container">
-        <div class="glass-card">
-            <h1 id="main-title" class="title">Hello, World!</h1>
-            <p class="subtitle">Welcome to your new premium web experience.</p>
-            <div class="decorative-line"></div>
-            <div style="display: flex; gap: 1.5rem; justify-content: center; margin-top: 2rem;">
-                <a href="ja/index.html"
-                    style="color: var(--text-dim); text-decoration: none; font-size: 0.9rem; transition: color 0.3s;"
-                    onmouseover="this.style.color='var(--accent-1)'" onmouseout="this.style.color='var(--text-dim)'">日本語
-                    →</a>
-                <a href="es/index.html"
-                    style="color: var(--text-dim); text-decoration: none; font-size: 0.9rem; transition: color 0.3s;"
-                    onmouseover="this.style.color='var(--accent-1)'"
-                    onmouseout="this.style.color='var(--text-dim)'">Español →</a>
+        <!-- Start Screen -->
+        <div id="start-screen" class="overlay active">
+            <div class="content">
+                <h1>VOYAGER</h1>
+                <p>Astronaut 311-C,</p>
+                <p>As humanity's best pilot, you have been selected for a crucial, top-secret mission: to find
+                    extraterrestrial life.</p>
+                <p>To do this, you must pilot your spacecraft between the stars of the 12 Zodiac constellations, as they
+                    appear. With each new constellation, you will have less time to connect the points. You must connect
+                    all of the constellations within the time limit to discover our intergalactic friends.</p>
+                <p>Use your arrow keys to move the spacecraft. Press SHIFT to speed up and Z to slow down.</p>
+                <p>Good luck, and bon voyage!</p>
+                <div class="blink">PRESS ENTER TO START</div>
             </div>
         </div>
-    </main>
+
+        <!-- Fail Screen -->
+        <div id="fail-screen" class="overlay">
+            <div class="content">
+                <h1>MISSION FAILED</h1>
+                <p>You have failed your mission, Astronaut 311-A. Humanity remains alone among the stars. Unless you
+                    choose to try again...</p>
+                <div class="blink">PRESS ENTER TO RESTART</div>
+            </div>
+        </div>
+
+        <!-- Win Screen -->
+        <div id="win-screen" class="overlay">
+            <div class="content">
+                <h1>MISSION COMPLETE</h1>
+                <p>Hello, traveler. I am Zarg 966-Z. Welcome to Zargaborg!</p>
+                <div id="alien-container">
+                    <!-- Weird, creative SVG image of an alien -->
+                    <svg viewBox="0 0 100 100" width="200" height="200">
+                        <circle cx="50" cy="50" r="40" fill="#00ffbb" />
+                        <circle cx="35" cy="40" r="10" fill="white" />
+                        <circle cx="65" cy="40" r="10" fill="white" />
+                        <circle cx="35" cy="40" r="5" fill="black" />
+                        <circle cx="65" cy="40" r="5" fill="black" />
+                        <path d="M 30 70 Q 50 85 70 70" stroke="black" stroke-width="2" fill="none" />
+                        <path d="M 50 10 L 50 30 M 40 15 L 45 25 M 60 15 L 55 25" stroke="#ff00bb" stroke-width="3" />
+                    </svg>
+                </div>
+                <p>I just pumped some fresh oxygen into my biosphere! So come on in, kick your boots off, and tell me
+                    all about your travels.</p>
+                <div class="blink">PRESS ENTER FOR LEADERBOARD</div>
+            </div>
+        </div>
+
+        <!-- Leaderboard Screen (Agent B Placeholder) -->
+        <div id="leaderboard-screen" class="overlay">
+            <div class="content">
+                <h1>LEADERBOARD</h1>
+                <div id="leaderboard-container">
+                    <!-- High scores will be injected here by Agent B -->
+                    <p>Loading scores...</p>
+                </div>
+                <div class="blink">PRESS ENTER TO RESTART</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Firebase SDKs (Compat mode) -->
+    <script defer src="/__/firebase/12.8.0/firebase-app-compat.js"></script>
+    <script defer src="/__/firebase/12.8.0/firebase-auth-compat.js"></script>
+    <script defer src="/__/firebase/12.8.0/firebase-firestore-compat.js"></script>
+    <script defer src="/__/firebase/init.js"></script>
+
+    <!-- Game Scripts -->
+    <script defer src="game.js"></script>
+    <!-- leaderboard.js will be created by Agent B -->
+    <script defer src="leaderboard.js"></script>
 </body>
 
 </html>
